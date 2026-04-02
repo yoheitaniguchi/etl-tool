@@ -1,0 +1,10 @@
+services:
+  etl-tool:
+    build: .
+    volumes:
+      # パスを環境変数で切り替え可能（PoC→本番移行時に対応）
+      - ${INPUT_DIR:-./input}:/app/input
+      - ${OUTPUT_DIR:-./output}:/app/output
+      - ${CONFIG_DIR:-./config}:/app/config
+      - ${LOG_DIR:-./logs}:/app/logs
+      # work/はコンテナ内で完結させる（外部マウント不要）

@@ -1,0 +1,63 @@
+# =============================================
+# ETLツール 環境設定ファイル
+# 編集者：内製チーム / IT担当者（パス・パイプライン設定）
+# =============================================
+
+# ファイル共通設定
+file_defaults:
+  encoding: "utf-8"
+  delimiter: ","
+
+# パイプライン定義（実行順序に記載する）
+pipelines:
+  - name: "main_extract"
+    inputs:
+      - key:  "mdm"
+        path: "input/mdm.csv"
+      - key:  "production"
+        path: "input/production.csv"
+    join:
+      key:  "item_code"
+      type: "left"
+    output: "work/joined.csv"
+
+  # 将来のパイプライン追加例（②③フェーズ以降）
+  # - name: "raw_bom_join"
+  #   inputs:
+  #     - key:  "raw"
+  #       path: "work/raw_items.csv"
+  #     - key:  "bom"
+  #       path: "input/bom.csv"
+  #   join:
+  #     key:  "item_code"
+  #     type: "left"
+  #   output: "work/raw_bom_joined.csv"
+
+# item_code正規化設定
+key_normalization:
+  item_code:
+    strip_prefix:
+      - "FG-"
+      - "W"
+    pad_left:
+      digits: 6
+      char: "0"
+    case_normalize: "upper"
+    apply_to:
+      - "mdm"
+      - "production"
+    on_unknown_prefix:
+      action: "warn_and_default"  # "error" or "warn_and_default"
+
+# 最終出力設定
+output:
+  path: "output/saas_output.csv"
+  encoding: "utf-8-sig"          # ExcelでBOM付きUTF-8として開ける
+  delimiter: ","
+
+# 実行設定
+execution:
+  dry_run: false
+  log_level: "INFO"              # DEBUG / INFO / WARN / ERROR
+  log_dir: "logs"
+  clear_work_on_start: true      # 実行開始時にwork/フォルダをクリア

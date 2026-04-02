@@ -1,0 +1,97 @@
+# =============================================
+# ETLツール 変換ルール定義ファイル
+# 編集者：IT担当者（ルールの追加・修正）
+# stepの順序：型変換(1) → 条件分岐(2) → カラムマッピング(3)
+# =============================================
+
+transform_pipeline:
+
+  - step: 1
+    type: "type_conversion"
+    # 注意：step2の条件分岐がdate比較を行う場合はstep1を先に完了させること
+    rules:
+      - column: "planned_date"
+        from:   "string"
+        to:     "date"
+        format: "YYYY-MM-DD"
+        test_cases:
+          - input:    "2024-04-01"
+            expected: "2024-04-01"
+          - input:    ""
+            expected: null
+
+      - column: "production_qty"
+        from:   "string"
+        to:     "integer"
+        test_cases:
+          - input:    "100"
+            expected: 100
+          - input:    ""
+            expected: 0
+
+  - step: 2
+    type: "conditional_mapping"
+    column:    "item_type"
+    normalize: "uppercase"
+    rules:
+      - condition: "value == 'FG'"
+        mappings:
+          output_category:  "FinishedGoods"
+          planning_flag:    "1"
+          lead_time_factor: "1.0"
+        test_cases:
+          - input: "FG"
+            expected:
+              output_category:  "FinishedGoods"
+              planning_flag:    "1"
+              lead_time_factor: "1.0"
+          - input: "fg"
+            expected:
+              output_category:  "FinishedGoods"
+
+      - condition: "value == 'WIP'"
+        mappings:
+          output_category:  "WorkInProgress"
+          planning_flag:    "1"
+          lead_time_factor: "0.5"
+        test_cases:
+          - input: "WIP"
+            expected:
+              output_category:  "WorkInProgress"
+
+      - condition: "value == 'RAW'"
+        mappings:
+          output_category:  "RawMaterial"
+          planning_flag:    "0"
+          lead_time_factor: "0.0"
+        test_cases:
+          - input: "RAW"
+            expected:
+              output_category:  "RawMaterial"
+
+      - condition: "default"
+        mappings:
+          output_category:  "Unknown"
+          planning_flag:    "0"
+          lead_time_factor: "0.0"
+        test_cases:
+          - input: "UNKNOWN_TYPE"
+            expected:
+              output_category:  "Unknown"
+
+  - step: 3
+    type: "column_mapping"
+    # 注意：step1・2が完了して最終的なカラム構成が確定してから実行
+    rules:
+      - input:  "item_code_normalized"
+        output: "ItemCode"
+      - input:  "item_name"
+        output: "ItemName"
+      - input:  "output_category"
+        output: "Category"
+      - input:  "planning_flag"
+        output: "PlanningFlag"
+      - input:  "production_qty"
+        output: "Quantity"
+      - input:  "planned_date"
+        output: "PlannedDate"

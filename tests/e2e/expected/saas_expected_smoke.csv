@@ -1,0 +1,7 @@
+ItemCode,ItemName,Category,PlanningFlag,Quantity,PlannedDate
+000001,製品A,FinishedGoods,1,100,2024-04-01
+000002,製品B,FinishedGoods,1,200,2024-04-02
+000003,仕掛品C,WorkInProgress,1,150,2024-04-03
+000004,仕掛品D,WorkInProgress,1,300,2024-04-04
+000005,原材料E,RawMaterial,0,500,2024-04-05
+000006,原材料F,RawMaterial,0,600,2024-04-06

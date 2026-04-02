@@ -1,0 +1,8 @@
+item_code,item_name,item_type
+FG-000001,製品A,FG
+FG-000002,製品B,FG
+W000003,仕掛品C,WIP
+W000004,仕掛品D,WIP
+000005,原材料E,RAW
+000006,原材料F,RAW
+X999999,不明品目G,UNKNOWN

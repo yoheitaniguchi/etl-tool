@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(py --version)",
+      "Bash(/c/Users/yopey/AppData/Local/mise/shims/python:*)",
+      "Bash(~/.local/bin/mise exec:*)",
+      "Bash(where python:*)",
+      "Bash(where python3:*)",
+      "Bash(mise which:*)",
+      "Read(//c/Users/yopey/**)",
+      "Bash(mise use:*)",
+      "Bash(mise install:*)",
+      "Bash(mise exec:*)",
+      "Bash(C:/Users/yopey/AppData/Local/mise/shims/python.exe:*)"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+# 中間ファイル・出力ファイル（git管理外）
+work/*
+!work/.gitkeep
+output/*
+!output/.gitkeep
+logs/*
+!logs/.gitkeep
+input/*
+!input/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.env
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# CLAUDE
+CLAUDE.md
+claude_code_inputs/*
+
+logs/*
+input/*
+output/*
+work/*
